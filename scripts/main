@@ -1,0 +1,28 @@
+import cv2
+import os
+
+input_path = "../original_images/img.jpg"       
+output_folder = "../output_images/"  
+
+image = cv2.imread(input_path)
+
+if image is None:
+    raise FileNotFoundError("❌ Image not found in original_images folder!")
+
+height, width = image.shape[:2]
+
+left_point = (10, height // 2)              
+right_point = (width - 10, height // 2)     
+
+cv2.arrowedLine(image, left_point, right_point, (0, 255, 0), 3, tipLength=0.05)
+cv2.arrowedLine(image, right_point, left_point, (0, 255, 0), 3, tipLength=0.05)
+
+label_text = f"Width: {width} px"
+text_position = (width // 2 - 150, height // 2 - 20)   
+
+cv2.putText(image, label_text, text_position, cv2.FONT_HERSHEY_SIMPLEX,
+            1, (0, 255, 0), 2, cv2.LINE_AA)
+
+cv2.imwrite(output_path, image)
+
+print(f"✔ Annotated image saved at: {output_path}")
